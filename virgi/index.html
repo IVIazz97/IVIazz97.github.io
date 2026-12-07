@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VIRGi recolors a 3D Gaussian Splatting scene from one edited image in about two seconds and preserves view-dependent effects. IEEE TPAMI 2026.">
+  <meta name="keywords" content="3D Gaussian Splatting, 3DGS, Recoloring, Scene Editing, View-dependent Effects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VIRGi: View-dependent Instant Recoloring of 3D Gaussians Splats">
+  <meta property="og:description" content="VIRGi recolors a 3D Gaussian Splatting scene from one edited image in about two seconds and preserves view-dependent effects. IEEE TPAMI 2026.">
+  <meta property="og:url" content="https://iviazz97.github.io/virgi/">
+  <meta property="og:image" content="https://iviazz97.github.io/virgi/static/images/method.jpg">
+  <link rel="canonical" href="https://iviazz97.github.io/virgi/">
+  <title>VIRGi: View-dependent Instant Recoloring of 3D Gaussians Splats</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <style>
+    .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .strip figcaption { text-align: center; font-size: 0.9rem; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .strip img, .grid4 img { width: 100%; display: block; }
+    .scroll { overflow-x: auto; }
+    .scroll td, .scroll th { text-align: center !important; white-space: nowrap; }
+    @media (max-width: 768px) { .strip { grid-template-columns: repeat(3, 1fr); } .grid4 { font-size: 0.75rem; } }
+  </style>
+</head>
+
+<body>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">VIRGi: View-dependent Instant Recoloring of 3D Gaussians Splats</h1>
+            <h2 class="subtitle is-3 publication-conference">IEEE TPAMI 2026</h2>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://iviazz97.github.io/">Alessio Mazzucchelli</a><sup>1,2</sup></span>,
+              <span class="author-block"><a href="https://orcid.org/0009-0008-3684-9395">Ivan Ojeda-Martin</a><sup>1</sup></span>,
+              <span class="author-block"><a href="https://orcid.org/0000-0003-4565-8554">Fernando Rivas-Manzaneque</a><sup>3,4</sup></span>,
+              <span class="author-block"><a href="https://www.elenagarces.es">Elena Garces</a><sup>5</sup></span>,
+              <span class="author-block"><a href="https://www.iri.upc.edu/people/apenate/">Adrian Penate-Sanchez</a><sup>6</sup></span>,
+              <span class="author-block"><a href="https://www.iri.upc.edu/people/fmoreno/">Francesc Moreno-Noguer</a><sup>7</sup></span>
+            </div>
+            <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
+              <span class="author-block"><sup>1</sup>Arquimea Research Center</span>&nbsp;
+              <span class="author-block"><sup>2</sup>Universitat Polit&egrave;cnica de Catalunya</span>&nbsp;
+              <span class="author-block"><sup>3</sup>Volinga AI</span>&nbsp;
+              <span class="author-block"><sup>4</sup>Universidad Polit&eacute;cnica de Madrid</span>&nbsp;
+              <span class="author-block"><sup>5</sup>Universidad Rey Juan Carlos</span>&nbsp;
+              <span class="author-block"><sup>6</sup>IUSIANI, Universidad de Las Palmas de Gran Canaria</span>&nbsp;
+              <span class="author-block"><sup>7</sup>Institut de Rob&ograve;tica i Inform&agrave;tica Industrial, CSIC-UPC</span>&nbsp;
+            </div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2603.02986" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2603.02986" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://doi.org/10.1109/TPAMI.2026.3665650" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-book"></i></span><span>IEEE TPAMI</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a aria-disabled="true" class="external-link button is-normal is-rounded is-dark" style="cursor: not-allowed; opacity: 0.65;">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code (soon)</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://drive.google.com/drive/folders/12I6NTP4xHj6HzPWTllKrJUx_tqSbRlYa?usp=sharing" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="far fa-images"></i></span><span>Benchmark data</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="strip">
+          <figure><img src="./static/images/teaser1.jpg" alt="Original of the kitchen scene"><figcaption>Original</figcaption></figure>
+          <figure><img src="./static/images/teaser2.jpg" alt="Recolor of the kitchen scene"><figcaption>Recolor</figcaption></figure>
+          <figure><img src="./static/images/teaser3.jpg" alt="Multi-recolor of the kitchen scene"><figcaption>Multi-recolor</figcaption></figure>
+          <figure><img src="./static/images/teaser4.jpg" alt="Novel view of the kitchen scene"><figcaption>Novel view</figcaption></figure>
+          <figure><img src="./static/images/teaser5.jpg" alt="Diffuse of the kitchen scene"><figcaption>Diffuse</figcaption></figure>
+          <figure><img src="./static/images/teaser6.jpg" alt="Specular of the kitchen scene"><figcaption>Specular</figcaption></figure>
+        </div>
+        <h2 class="subtitle has-text-centered" style="margin-top: 1.5rem;">
+          Edit <strong>one image</strong>, and VIRGi recolors the whole 3D Gaussian Splatting scene in about two seconds while keeping its view-dependent effects.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>3D Gaussian Splatting (3DGS) has recently transformed the fields of novel view synthesis and 3D reconstruction due to its ability to accurately model complex 3D scenes and its unprecedented rendering performance. However, a significant challenge persists: the absence of an efficient and photorealistic method for editing the appearance of the scene's content. In this paper we introduce VIRGi, a novel approach for rapidly editing the color of scenes modeled by 3DGS while preserving view-dependent effects such as specular highlights. Key to our method are a novel architecture that separates color into diffuse and view-dependent components, and a multi-view training strategy that integrates image patches from multiple viewpoints. Improving over the conventional single-view batch training, our 3DGS representation provides more accurate reconstruction and serves as a solid representation for the recoloring task. For 3DGS recoloring, we then introduce a rapid scheme requiring only one manually edited image of the scene from the end-user. By fine-tuning the weights of a single MLP, alongside a module for single-shot segmentation of the editable area, the color edits are seamlessly propagated to the entire scene in just two seconds, facilitating real-time interaction and providing control over the strength of the view-dependent effects. An exhaustive validation on diverse datasets demonstrates significant quantitative and qualitative advancements over competitors based on Neural Radiance Fields representations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <img src="./static/images/method.jpg" alt="Overview of VIRGi" loading="lazy">
+      <p>First, we train a 3DGS model whose color is the sum of a diffuse term and a view-dependent term, using batches of image patches from many views. Then, given one edited image, we fine-tune only the last layer of the diffuse MLP, together with a soft segmentation of the edited area. The view-dependent term does not change, so highlights are preserved.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+      <div class="grid4">
+          <strong>Original</strong><strong>Edited image (input)</strong><strong>Recolored view</strong><strong>Recolored view</strong>
+          <img src="./static/images/row2a.jpg" alt="kitchen: original image" loading="lazy"><img src="./static/images/row2b.jpg" alt="kitchen: edited image" loading="lazy"><img src="./static/images/row2c.jpg" alt="kitchen: recolored view 1" loading="lazy"><img src="./static/images/row2d.jpg" alt="kitchen: recolored view 2" loading="lazy">
+          <img src="./static/images/row7a.jpg" alt="garden: original image" loading="lazy"><img src="./static/images/row7b.jpg" alt="garden: edited image" loading="lazy"><img src="./static/images/row7c.jpg" alt="garden: recolored view 1" loading="lazy"><img src="./static/images/row7d.jpg" alt="garden: recolored view 2" loading="lazy">
+          <img src="./static/images/row9a.jpg" alt="bicycle: original image" loading="lazy"><img src="./static/images/row9b.jpg" alt="bicycle: edited image" loading="lazy"><img src="./static/images/row9c.jpg" alt="bicycle: recolored view 1" loading="lazy"><img src="./static/images/row9d.jpg" alt="bicycle: recolored view 2" loading="lazy">
+          <img src="./static/images/row3a.jpg" alt="bonsai: original image" loading="lazy"><img src="./static/images/row3b.jpg" alt="bonsai: edited image" loading="lazy"><img src="./static/images/row3c.jpg" alt="bonsai: recolored view 1" loading="lazy"><img src="./static/images/row3d.jpg" alt="bonsai: recolored view 2" loading="lazy">
+      </div>
+      <h3 class="title is-4 has-text-centered" style="margin-top: 3rem;">Comparison on recolored ground truth</h3>
+      <div class="scroll">
+        <table class="table is-narrow">
+          <thead>
+              <tr><th></th><th colspan="3">Mip-NeRF 360</th><th colspan="3">LLFF</th><th colspan="3">NeRF Synthetic</th></tr>
+              <tr><th></th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th></tr>
+          </thead>
+          <tbody>
+              <tr><td style="text-align:left">PaletteNeRF</td><td>22.24</td><td>0.720</td><td>0.278</td><td>24.19</td><td>0.800</td><td>0.187</td><td>29.92</td><td>0.960</td><td>0.038</td></tr>
+              <tr><td style="text-align:left">RecolorNeRF</td><td>-</td><td>-</td><td>-</td><td>24.52</td><td>0.736</td><td>0.333</td><td>29.00</td><td>0.943</td><td>0.048</td></tr>
+              <tr><td style="text-align:left">IReNe</td><td>26.80</td><td>0.714</td><td>0.292</td><td>26.51</td><td>0.823</td><td>0.136</td><td>30.33</td><td>0.959</td><td>0.035</td></tr>
+              <tr><td style="text-align:left">Vanilla-VIRGi</td><td>29.19</td><td>0.881</td><td>0.150</td><td>28.01</td><td>0.905</td><td>0.129</td><td><strong>32.13</strong></td><td><strong>0.975</strong></td><td><strong>0.023</strong></td></tr>
+              <tr><td style="text-align:left">VIRGi</td><td><strong>29.74</strong></td><td><strong>0.886</strong></td><td><strong>0.146</strong></td><td><strong>29.10</strong></td><td><strong>0.915</strong></td><td><strong>0.119</strong></td><td>31.65</td><td>0.971</td><td>0.027</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="has-text-centered is-size-7">Results from Table I of the paper. Best in bold.</p>
+      <h3 class="title is-4 has-text-centered" style="margin-top: 3rem;">Control of view-dependent effects</h3>
+      <img src="./static/images/illumination.jpg" alt="Scenes with specular effects removed and increased" loading="lazy">
+      <p class="has-text-centered">Top: specular component removed (factor 0). Bottom: specular component increased (factor 1.5).</p>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@article{mazzucchelli2026virgi,
+  title   = {{VIRGi}: View-dependent Instant Recoloring of {3D} Gaussians Splats},
+  author  = {Mazzucchelli, Alessio and Ojeda-Martin, Ivan and Rivas-Manzaneque, Fernando and Garces, Elena and Penate-Sanchez, Adrian and Moreno-Noguer, Francesc},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2026},
+  doi     = {10.1109/TPAMI.2026.3665650}
+}</code></pre>
+      <p>The recolored ground truth comes from our previous work, <a href="https://iviazz97.github.io/irene/">IReNe: Instant Recoloring of Neural Radiance Fields</a> (CVPR 2024).</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="content has-text-centered">
+        <p>
+          <strong>Contact:</strong> <a href="https://iviazz97.github.io/">Alessio Mazzucchelli</a> &middot;
+          <a href="mailto:alessio.mazzucchelli97@gmail.com">Email</a> &middot;
+          <a href="https://scholar.google.com/citations?user=QMDJPWQAAAAJ&amp;hl=en">Google Scholar</a> &middot;
+          <a href="https://github.com/IVIazz97">GitHub</a> &middot;
+          <a href="https://www.linkedin.com/in/alessio-mazzucchelli-768954211/">LinkedIn</a>
+        </p>
+        <p>Figures are from the paper (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Page template from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
